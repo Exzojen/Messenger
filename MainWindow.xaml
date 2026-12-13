@@ -1,0 +1,68 @@
+<Window x:Class="Messenger.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мессенджер" Width="740" Height="520"
+        MinWidth="530" MinHeight="360" FontFamily="Segoe UI" FontSize="14"
+        Background="#FAFAFA" Foreground="#18212D">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="184"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.ColumnSpan="3" Margin="0,0,0,14">
+            <TextBlock Text="Мессенджер" FontSize="24" FontWeight="SemiBold"/>
+            <TextBlock x:Name="EndpointText" Foreground="#46576A" Margin="0,3,0,0"/>
+        </StackPanel>
+
+        <DockPanel Grid.Row="1">
+            <TextBlock DockPanel.Dock="Top" Text="Узлы в сети" FontWeight="SemiBold" Margin="0,0,0,7"/>
+            <ListBox x:Name="PeerList" DisplayMemberPath="AddressLabel"
+                     AutomationProperties.Name="Узлы в сети"/>
+        </DockPanel>
+
+        <Grid Grid.Row="1" Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Сообщения" FontWeight="SemiBold" Margin="0,0,0,7"/>
+            <ListBox x:Name="MessageList" Grid.Row="1" Focusable="False"
+                     AutomationProperties.Name="История сообщений"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Focusable" Value="False"/>
+                        <Setter Property="Padding" Value="4"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="3,3,3,4">
+                            <TextBlock Text="{Binding Heading}" Foreground="#46576A" FontSize="12"
+                                       TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Body}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <DockPanel Grid.Row="2" Margin="0,10,0,0" LastChildFill="True">
+                <Button x:Name="SendButton" DockPanel.Dock="Right" Content="Отправить"
+                        Margin="8,0,0,0" Padding="12,5" IsDefault="True"/>
+                <TextBox x:Name="MessageInput" MinHeight="32" Padding="6,4"
+                         MaxLength="4096" AutomationProperties.Name="Текст сообщения"/>
+            </DockPanel>
+        </Grid>
+
+        <TextBlock x:Name="StatusText" Grid.Row="2" Grid.ColumnSpan="3"
+                   Margin="0,10,0,0" Foreground="#46576A" TextWrapping="Wrap"/>
+    </Grid>
+</Window>
