@@ -9,8 +9,7 @@ namespace Messenger;
 
 internal sealed record Peer(Guid Id, IPAddress Address, int Port)
 {
-    internal string AddressLabel => $"{Address}:{Port}";
-    public override string ToString() => AddressLabel;
+    public string AddressLabel => $"{Address}:{Port}";
 }
 
 internal sealed record ChatEntry(DateTimeOffset Time, string Direction, string Body)
